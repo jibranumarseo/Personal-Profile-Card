@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Morgan | Digital Consultant & SEO Strategist</title>
+    <style>
+        :root {
+            --bg-color: #07090e;
+            --card-bg: rgba(19, 28, 46, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --card-border-hover: rgba(99, 102, 241, 0.4);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-primary: #6366f1;
+            --accent-hover: #4f46e5;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --badge-bg: rgba(34, 197, 94, 0.1);
+            --badge-text: #4ade80;
+            --badge-border: rgba(34, 197, 94, 0.2);
+            --chip-bg: rgba(30, 41, 59, 0.5);
+            --chip-border: rgba(255, 255, 255, 0.05);
+            --chip-text: #cbd5e1;
+            --font-stack: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-stack);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Background Glow */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, rgba(15, 23, 42, 0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .profile-card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 460px;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 2.25rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .profile-card:hover {
+            border-color: var(--card-border-hover);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.7), 0 0 25px var(--accent-glow);
+        }
+
+        /* Header / Banner Area */
+        .profile-header {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1.25rem;
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 110px;
+            height: 110px;
+        }
+
+        .avatar-glow {
+            position: absolute;
+            inset: -4px;
+            background: linear-gradient(135deg, var(--accent-primary), transparent 60%);
+            border-radius: 50%;
+            z-index: 0;
+            opacity: 0.8;
+            animation: pulse-glow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            0% { opacity: 0.4; transform: scale(0.98); }
+            100% { opacity: 0.9; transform: scale(1.02); }
+        }
+
+        .avatar {
+            position: relative;
+            z-index: 1;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(19, 28, 46, 0.9);
+            background-color: #1e293b;
+        }
+
+        /* Fallback avatar styling if image fails */
+        .avatar-fallback {
+            position: relative;
+            z-index: 1;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.25rem;
+            font-weight: 700;
+            border: 3px solid rgba(19, 28, 46, 0.9);
+            letter-spacing: -0.05em;
+        }
+
+        .identity {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .name-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--text-main);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            background: var(--badge-bg);
+            border: 1px solid var(--badge-border);
+            color: var(--badge-text);
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.625rem;
+            border-radius: 9999px;
+            letter-spacing: 0.025em;
+            text-transform: uppercase;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--badge-text);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--badge-text);
+            animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .profile-title {
+            font-size: 0.925rem;
+            color: var(--accent-primary);
+            font-weight: 600;
+            letter-spacing: 0.01em;
+        }
+
+        .location-row {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.825rem;
+            color: var(--text-muted);
+            margin-top: -0.15rem;
+        }
+
+        .location-row svg {
+            width: 14px;
+            height: 14px;
+            opacity: 0.7;
+        }
+
+        /* Bio Section */
+        .profile-bio {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            text-align: center;
+            max-width: 400px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 0.875rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .stat-value {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 500;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.625rem;
+        }
+
+        .section-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.075em;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .skill-chip {
+            background-color: var(--chip-bg);
+            border: 1px solid var(--chip-border);
+            color: var(--chip-text);
+            font-size: 0.775rem;
+            font-weight: 500;
+            padding: 0.3rem 0.7rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .skill-chip:hover {
+            border-color: var(--accent-primary);
+            color: var(--text-main);
+            transform: translateY(-1px);
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .social-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .social-btn:hover {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: var(--accent-primary);
+            color: var(--text-main);
+            transform: translateY(-2px);
+        }
+
+        /* Action Buttons */
+        .actions-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.625rem;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-primary);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-secondary {
+            background-color: rgba(15, 23, 42, 0.4);
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(30, 41, 59, 0.7);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Focus states for accessibility */
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid var(--accent-primary);
+            outline-offset: 2px;
+        }
+
+        /* Copy Toast notification */
+        .toast {
+            position: absolute;
+            bottom: -45px;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: #1e293b;
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3);
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main>
+        <article class="profile-card" aria-label="Personal Profile Card">
+            
+            <!-- =========================================
+                 PROFILE INFORMATION HEADER
+                 ========================================= -->
+            <header class="profile-header">
+                <div class="avatar-container">
+                    <div class="avatar-glow" aria-hidden="true"></div>
+                    <!-- REPLACE PROFILE IMAGE HERE -->
+                    <img 
+                        src="https://placehold.co/200x200/1e293b/f8fafc?text=AM" 
+                        alt="Alex Morgan profile photo" 
+                        class="avatar"
+                        id="profileAvatar"
+                    >
+                </div>
+
+                <div class="identity">
+                    <div class="name-row">
+                        <!-- PROFILE NAME -->
+                        <h1 class="profile-name">Alex Morgan</h1>
+                    </div>
+                    
+                    <div class="status-badge">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        Available for work
+                    </div>
+
+                    <!-- PROFESSIONAL TITLE -->
+                    <p class="profile-title">SEO Strategist & Digital Consultant</p>
+
+                    <!-- LOCATION -->
+                    <div class="location-row">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <span>New York, USA</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- BIO -->
+            <p class="profile-bio">
+                Helping businesses scale organic visibility through technical SEO, digital architecture, and data-driven optimization.
+            </p>
+
+            <!-- PROFILE STATS -->
+            <section class="stats-grid" aria-label="Career statistics">
+                <div class="stat-item">
+                    <span class="stat-value">5+</span>
+                    <span class="stat-label">Experience</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">120+</span>
+                    <span class="stat-label">Projects</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">98%</span>
+                    <span class="stat-label">Satisfaction</span>
+                </div>
+            </section>
+
+            <!-- EXPERTISE / SKILLS -->
+            <section class="skills-section">
+                <h2 class="section-title">Core Expertise</h2>
+                <div class="skills-container">
+                    <span class="skill-chip">SEO Strategy</span>
+                    <span class="skill-chip">Technical SEO</span>
+                    <span class="skill-chip">Content Growth</span>
+                    <span class="skill-chip">Data Analytics</span>
+                    <span class="skill-chip">Conversion Rate</span>
+                </div>
+            </section>
+
+            <!-- SOCIAL LINKS -->
+            <nav class="social-links" aria-label="Social media profiles">
+                <a href="https://www.linkedin.com/" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </a>
+                <a href="https://github.com/" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                </a>
+                <a href="https://x.com/" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter profile">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                </a>
+                <a href="https://www.instagram.com/" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </a>
+            </nav>
+
+            <!-- CALL TO ACTIONS -->
+            <div class="actions-container">
+                <!-- PRIMARY CTA -->
+                <a href="mailto:hello@example.com" class="btn btn-primary" id="primaryCta">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    Let's Work Together
+                </a>
+
+                <!-- SECONDARY ACTION / COPY EMAIL -->
+                <button type="button" class="btn btn-secondary" id="copyEmailBtn">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    Copy Email Address
+                </button>
+            </div>
+
+            <div class="toast" id="toastNotification" role="status" aria-live="polite">Email copied to clipboard!</div>
+        </article>
+    </main>
+
+    <script>
+        // Graceful Profile Image Fallback Handling
+        const profileAvatar = document.getElementById('profileAvatar');
+        if (profileAvatar) {
+            profileAvatar.onerror = function() {
+                const parent = profileAvatar.parentNode;
+                const fallback = document.createElement('div');
+                fallback.className = 'avatar-fallback';
+                fallback.textContent = 'AM';
+                fallback.setAttribute('aria-label', 'Alex Morgan initials placeholder');
+                parent.replaceChild(fallback, profileAvatar);
+            };
+        }
+
+        // Copy Email Functionality with Feedback Toast
+        const copyEmailBtn = document.getElementById('copyEmailBtn');
+        const toastNotification = document.getElementById('toastNotification');
+        const emailAddress = 'hello@example.com';
+        let toastTimeout;
+
+        if (copyEmailBtn && toastNotification) {
+            copyEmailBtn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(emailAddress);
+                    showToast('Email copied to clipboard!');
+                } catch (err) {
+                    // Fallback method if clipboard API fails
+                    const textarea = document.createElement('textarea');
+                    textarea.value = emailAddress;
+                    textarea.style.position = 'fixed';
+                    textarea.style.opacity = '0';
+                    document.body.appendChild(textarea);
+                    textarea.focus();
+                    textarea.select();
+                    try {
+                        document.execCommand('copy');
+                        showToast('Email copied to clipboard!');
+                    } catch (fallbackErr) {
+                        showToast('Unable to copy email.');
+                    }
+                    document.body.removeChild(textarea);
+                }
+            });
+        }
+
+        function showToast(message) {
+            toastNotification.textContent = message;
+            toastNotification.classList.add('show');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastNotification.classList.remove('show');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
